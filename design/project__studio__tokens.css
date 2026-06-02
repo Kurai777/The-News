@@ -1,0 +1,131 @@
+/* ───────────────────────────────────────────────────────────
+   The News Studio — design tokens
+   Pulled from the live The News app screenshots.
+   Light is the default; [data-theme="dark"] flips surfaces.
+   ─────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="light"] {
+  --bg:          #F1F1F4;
+  --surface:     #FFFFFF;
+  --surface-2:   #F6F6F9;
+  --surface-sun: #FFF6E6;
+
+  --text:        #0A0A0A;
+  --text-2:      #6C6C74;
+  --text-3:      #9C9CA4;
+
+  --border:      #E7E7ED;
+  --hairline:    rgba(10,10,20,0.07);
+
+  --sun-a:       #FF8A00;
+  --sun-b:       #FFC700;
+  --sun:         linear-gradient(125deg, #FF8A00 0%, #FFB300 45%, #FFC700 100%);
+  --sun-soft:    linear-gradient(125deg, #FFF1DE 0%, #FFF7E0 100%);
+  --yellow:      #FFC700;
+  --red:         #FB3B33;
+
+  --player-bg:   #19191B;
+  --player-text: #FFFFFF;
+  --player-text-2: rgba(255,255,255,0.55);
+
+  /* category pastels — soft fill + saturated glyph */
+  --c-mint:      #CDEFDB;  --c-mint-fg:  #16A45C;
+  --c-pink:      #FBD4DC;  --c-pink-fg:  #E2547D;
+  --c-blue:      #D4E8FC;  --c-blue-fg:  #2C88E8;
+  --c-cream:     #FBEFC2;  --c-cream-fg: #CF9A12;
+  --c-lilac:     #E5DCF6;  --c-lilac-fg: #7E5BD0;
+
+  /* dialogue voices */
+  --voice-a:     #FF8A00;  --voice-a-soft: #FFF0DC;
+  --voice-b:     #7E5BD0;  --voice-b-soft: #EFE9FB;
+
+  --shadow-card: 0 1px 2px rgba(12,12,24,0.04), 0 7px 22px rgba(12,12,30,0.05);
+  --shadow-pop:  0 8px 30px rgba(12,12,30,0.14);
+  --shadow-sun:  0 6px 18px rgba(255,150,0,0.35);
+}
+
+[data-theme="dark"] {
+  --bg:          #121214;
+  --surface:     #1C1C1F;
+  --surface-2:   #242428;
+  --surface-sun: #2A2410;
+
+  --text:        #FFFFFF;
+  --text-2:      #9E9EA6;
+  --text-3:      #6C6C74;
+
+  --border:      #2C2C31;
+  --hairline:    rgba(255,255,255,0.08);
+
+  --sun-soft:    linear-gradient(125deg, #3A2C0C 0%, #2A2410 100%);
+
+  --player-bg:   #0C0C0E;
+
+  --c-mint:      #1C3A2B;  --c-mint-fg:  #4FD08C;
+  --c-pink:      #3C2330;  --c-pink-fg:  #F18AAC;
+  --c-blue:      #1E3148;  --c-blue-fg:  #6BB4F5;
+  --c-cream:     #3A3014;  --c-cream-fg: #F0CB5A;
+  --c-lilac:     #2D2546;  --c-lilac-fg: #B79DF0;
+
+  --voice-a-soft: #34280F;
+  --voice-b-soft: #2A2247;
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-pop:  0 10px 36px rgba(0,0,0,0.6);
+  --shadow-sun:  0 6px 18px rgba(255,150,0,0.28);
+}
+
+/* ── Type ── */
+:root {
+  --font-title: 'Sora', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui:    'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+.tns {
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
+  height: 100%;
+}
+
+/* labels in lowercase / tracked uppercase — brand signature */
+.eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.lowtag { text-transform: lowercase; }
+
+/* hide scrollbars inside the phone */
+.noscroll::-webkit-scrollbar { width: 0; height: 0; }
+.noscroll { scrollbar-width: none; }
+
+@keyframes tns-spin { to { transform: rotate(360deg); } }
+@keyframes tns-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes tns-bar {
+  0% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0.35); }
+}
+@keyframes tns-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tns-pop {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes tns-shimmer {
+  0% { background-position: -240px 0; }
+  100% { background-position: 240px 0; }
+}
+/* scale-only pop — safe in throttled contexts (opacity never hits 0) */
+@keyframes tns-cardpop {
+  from { transform: scale(0.95) rotateX(4deg); }
+  to   { transform: scale(1) rotateX(0); }
+}

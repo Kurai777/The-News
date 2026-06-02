@@ -1,0 +1,175 @@
+/* studio/components.css — component styling for The News Studio */
+
+/* ── Brand ── */
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-name {
+  font-family: var(--font-title);
+  font-weight: 800; font-size: 18px; letter-spacing: -0.02em;
+  color: var(--text); text-transform: lowercase; line-height: 1;
+}
+.brand-name .studio { color: var(--text-3); font-weight: 700; }
+
+/* ── Top bar ── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 18px 12px;
+}
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
+.iconbtn {
+  position: relative; width: 38px; height: 38px; border-radius: 12px;
+  display: grid; place-items: center; color: var(--text);
+  background: transparent; border: none; cursor: pointer;
+  transition: background .15s ease;
+}
+.iconbtn:hover { background: var(--surface-2); }
+.iconbtn:active { transform: scale(0.94); }
+.topbar-link {
+  font-family: var(--font-ui); font-weight: 600; font-size: 13.5px;
+  color: var(--text-2); background: none; border: none; cursor: pointer;
+  padding: 8px 6px; text-transform: lowercase;
+}
+.topbar-link:hover { color: var(--text); }
+
+/* ── Badge ── */
+.badge {
+  position: absolute; top: 2px; right: 2px; min-width: 17px; height: 17px;
+  padding: 0 4px; border-radius: 999px; background: var(--red); color: #fff;
+  font-family: var(--font-ui); font-weight: 700; font-size: 10px;
+  display: grid; place-items: center; line-height: 1;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* ── Pills / tabs ── */
+.pillrow { display: flex; gap: 8px; overflow-x: auto; padding: 2px 18px; }
+.pill {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+  height: 38px; padding: 0 16px; border-radius: 999px;
+  font-family: var(--font-ui); font-weight: 700; font-size: 13.5px;
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--border); cursor: pointer;
+  transition: transform .12s ease;
+  white-space: nowrap;
+}
+.pill:active { transform: scale(0.96); }
+.pill .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--text-3); }
+.pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+.pill.active .dot { background: #fff; }
+.pill.sun { background: var(--sun); color: #1a1100; border-color: transparent; box-shadow: var(--shadow-sun); }
+.pill.sun .dot { background: rgba(0,0,0,0.45); }
+
+/* ── Category chip ── */
+.catchip {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+  border-radius: 7px; font-family: var(--font-ui); font-weight: 800;
+  font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 42px; padding: 0 16px; border-radius: 13px;
+  font-family: var(--font-ui); font-weight: 700; font-size: 14px;
+  border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: transform .12s ease, box-shadow .2s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-sun { background: var(--sun); color: #1a1100; box-shadow: var(--shadow-sun); }
+.btn-sun:hover { box-shadow: 0 8px 24px rgba(255,150,0,0.45); }
+.btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--text-3); }
+.btn-dark { background: var(--text); color: var(--bg); }
+.btn-ghost { background: var(--surface-2); color: var(--text); }
+.btn-block { width: 100%; }
+.btn-sm { height: 36px; padding: 0 13px; font-size: 13px; border-radius: 11px; }
+
+/* ── News card ── */
+.newscard {
+  background: var(--surface); border-radius: 18px; padding: 15px 15px 13px;
+  box-shadow: var(--shadow-card); border: 1px solid var(--hairline);
+}
+.newscard + .newscard { margin-top: 12px; }
+.newscard-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 11px; }
+.newscard-title {
+  font-family: var(--font-title); font-weight: 700; font-size: 16.5px;
+  line-height: 1.28; letter-spacing: -0.01em; color: var(--text);
+  text-wrap: pretty; margin: 7px 0 5px;
+}
+.newscard-sum { font-size: 13px; line-height: 1.45; color: var(--text-2); margin: 0 0 13px; }
+.newscard-meta { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--text-3); font-weight: 600; }
+.newscard-actions { display: flex; gap: 8px; }
+.newscard-actions .btn { flex: 1; }
+.newscard-actions .btn-icononly { flex: 0 0 auto; width: 42px; padding: 0; }
+
+/* ── Headline ── */
+.headline {
+  font-family: var(--font-title); font-weight: 800;
+  font-size: 27px; line-height: 1.12; letter-spacing: -0.025em;
+  color: var(--text); text-transform: lowercase; text-wrap: balance;
+}
+.headline .grad {
+  background: var(--sun); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.subhead { font-size: 14px; line-height: 1.5; color: var(--text-2); margin-top: 10px; }
+
+/* ── Bottom nav ── */
+.bottomnav {
+  display: flex; justify-content: space-around; align-items: flex-end;
+  padding: 9px 6px 24px; background: var(--surface);
+  border-top: 1px solid var(--hairline);
+}
+.navitem {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: none; cursor: pointer; flex: 1;
+  color: var(--text-3); font-family: var(--font-ui); font-weight: 600; font-size: 10.5px;
+  text-transform: lowercase;
+}
+.navitem .navicon { width: 40px; height: 30px; border-radius: 12px; display: grid; place-items: center; transition: all .15s ease; }
+.navitem.active { color: var(--text); font-weight: 700; }
+.navitem.active .navicon { background: var(--sun); color: #1a1100; }
+
+/* ── Mini player (docked) ── */
+.miniplayer {
+  position: absolute; left: 12px; right: 12px; bottom: 84px; z-index: 40;
+  display: flex; align-items: center; gap: 11px;
+  background: var(--player-bg); border-radius: 18px; padding: 9px 11px;
+  box-shadow: var(--shadow-pop); cursor: pointer;
+  animation: tns-rise .35s ease both;
+}
+.miniplayer .mp-cover {
+  width: 42px; height: 42px; border-radius: 11px; background: var(--sun);
+  display: grid; place-items: center; color: #1a1100; flex: 0 0 auto;
+}
+.miniplayer .mp-info { flex: 1; min-width: 0; }
+.miniplayer .mp-title {
+  color: #fff; font-weight: 700; font-size: 13px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.miniplayer .mp-time { color: var(--player-text-2); font-size: 11px; font-weight: 600; margin-top: 2px; }
+.mp-btn { width: 40px; height: 40px; border-radius: 999px; border: none; cursor: pointer;
+  display: grid; place-items: center; flex: 0 0 auto; }
+.mp-btn.play { background: var(--yellow); color: #1a1100; }
+.mp-btn.ghost { background: rgba(255,255,255,0.1); color: #fff; }
+.mp-speed { color: var(--yellow); font-weight: 800; font-size: 12px; background: rgba(255,199,0,0.14);
+  padding: 6px 8px; border-radius: 9px; border: none; cursor: pointer; }
+
+/* ── Tweakable: primary signature style ── */
+[data-primary="yellow"] .btn-sun,
+[data-primary="yellow"] .pill.sun { background: var(--yellow); box-shadow: var(--shadow-sun); }
+[data-primary="black"] .btn-sun { background: var(--text); color: var(--bg); box-shadow: none; }
+[data-primary="black"] .pill.sun { background: var(--text); color: #fff; box-shadow: none; }
+[data-primary="black"] .pill.sun .dot { background: #fff; }
+[data-primary="black"] .headline .grad,
+[data-primary="black"] .brand-name .studio { -webkit-text-fill-color: currentColor; color: var(--text-3); background: none; }
+
+/* ── Tweakable: card surface style ── */
+[data-cards="border"] .newscard { box-shadow: none; border: 1.5px solid var(--border); }
+[data-cards="flat"] .newscard { box-shadow: none; border: 1px solid var(--hairline); background: var(--surface-2); }
+
+/* ── Section label ── */
+.section-h { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
+
+/* generic */
+.screen { height: 100%; display: flex; flex-direction: column; position: relative; background: var(--bg); }
+.screen-scroll { flex: 1; overflow-y: auto; padding-top: 56px; }
+.pad { padding-left: 18px; padding-right: 18px; }
