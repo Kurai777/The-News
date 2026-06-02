@@ -8,7 +8,7 @@ Pipeline ponta a ponta:
 
 from __future__ import annotations
 
-import pathlib
+import os
 
 from dotenv import load_dotenv
 
@@ -18,7 +18,6 @@ from contextlib import asynccontextmanager  # noqa: E402
 
 from fastapi import FastAPI, HTTPException, Response  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
-from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 import chat  # noqa: E402
@@ -29,10 +28,6 @@ import perfil as perfil_mod  # noqa: E402
 import recomenda  # noqa: E402
 import script  # noqa: E402
 import tts  # noqa: E402
-
-# Pasta onde os WAVs gerados ficam salvos (servida em /audio).
-AUDIO_DIR = pathlib.Path(__file__).parent / "audio"
-AUDIO_DIR.mkdir(exist_ok=True)
 
 
 @asynccontextmanager
@@ -46,18 +41,27 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="The News Studio", version="1.0.0", lifespan=lifespan)
+app = FastAPI(
+    title="The News Studio",
+    version="1.0.0",
+    lifespan=lifespan,
+    # Quando atrás de um prefixo (ex.: Vercel routePrefix /_/backend),
+    # defina ROOT_PATH para os docs/openapi funcionarem.
+    root_path=os.getenv("ROOT_PATH", ""),
+)
 
-# CORS liberado para o frontend local (Next.js em qualquer porta localhost).
+# CORS: local (qualquer porta) + origem de produção via env FRONTEND_ORIGIN.
+# Em deploy same-origin (frontend e backend no mesmo domínio) o CORS nem é
+# exigido; mantemos permissivo para o caso de domínios separados.
+_extra_origin = os.getenv("FRONTEND_ORIGIN", "")
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?"
+    + (f"|{_extra_origin}" if _extra_origin else "")
+    + r"|https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Servir os áudios gerados (url_audio = /audio/<id>.wav).
-app.mount("/audio", StaticFiles(directory=str(AUDIO_DIR)), name="audio")
 
 
 # ---- Schemas -------------------------------------------------------------
@@ -370,22 +374,39 @@ def gerar_episodio(body: GerarEpisodioIn):
         db.update_episode(episode_id, status=db.STATUS_ERRO)
         raise HTTPException(status_code=502, detail=f"Roteiro: {exc}") from exc
 
-    # 4) Áudio (Gemini TTS) -> salva o WAV em disco
+    # 4) Áudio (Gemini TTS) -> guarda os bytes no banco (funciona em serverless)
     try:
         audio = tts.tts_generate(roteiro_txt)
     except tts.TTSError as exc:
         db.update_episode(episode_id, status=db.STATUS_ERRO)
         raise HTTPException(status_code=502, detail=f"Áudio: {exc}") from exc
 
-    caminho = AUDIO_DIR / f"{episode_id}.wav"
-    caminho.write_bytes(audio)
-    url_audio = f"/audio/{episode_id}.wav"
-
-    # 5) Finaliza
-    db.update_episode(episode_id, url_audio=url_audio, status=db.STATUS_PRONTO)
+    # 5) Finaliza — url_audio é uma rota lógica servida por /audio/{id}.wav
+    db.update_episode(
+        episode_id,
+        url_audio=f"/audio/{episode_id}.wav",
+        audio=audio,
+        status=db.STATUS_PRONTO,
+    )
 
     ep = db.get_episode(episode_id)
     return _episode_out(ep)
+
+
+@app.get("/audio/{episode_id}.wav")
+def servir_audio(episode_id: int):
+    """Serve o áudio do episódio a partir do banco (Neon)."""
+    try:
+        audio = db.get_episode_audio(episode_id)
+    except db.DBError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    if audio is None:
+        raise HTTPException(status_code=404, detail="Áudio não encontrado.")
+    return Response(
+        content=audio,
+        media_type="audio/wav",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @app.get("/episodes/{episode_id}", response_model=EpisodeOut)

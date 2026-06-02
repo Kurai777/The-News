@@ -14,6 +14,9 @@ frontend/out/
 *.mp3
 audio/
 
+# Bundle de design (referência local do Claude Design)
+design/
+
 # OS
 .DS_Store
 Thumbs.db

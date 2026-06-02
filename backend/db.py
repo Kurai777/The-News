@@ -55,9 +55,12 @@ def init_db() -> None:
         article_id INTEGER NOT NULL REFERENCES articles(id) ON DELETE CASCADE,
         roteiro    TEXT,
         url_audio  TEXT,
+        audio      BYTEA,
         status     TEXT NOT NULL DEFAULT 'gerando',
         criado_em  TIMESTAMPTZ NOT NULL DEFAULT now()
     );
+    -- garante a coluna em bancos criados antes desta versão
+    ALTER TABLE episodes ADD COLUMN IF NOT EXISTS audio BYTEA;
     CREATE TABLE IF NOT EXISTS flashcard_sets (
         id         SERIAL PRIMARY KEY,
         article_id INTEGER NOT NULL REFERENCES articles(id) ON DELETE CASCADE,
@@ -114,6 +117,7 @@ def update_episode(
     *,
     roteiro: str | None = None,
     url_audio: str | None = None,
+    audio: bytes | None = None,
     status: str | None = None,
 ) -> None:
     """Atualiza campos do episódio (só os fornecidos)."""
@@ -125,6 +129,9 @@ def update_episode(
     if url_audio is not None:
         sets.append("url_audio = %s")
         vals.append(url_audio)
+    if audio is not None:
+        sets.append("audio = %s")
+        vals.append(audio)
     if status is not None:
         sets.append("status = %s")
         vals.append(status)
@@ -134,6 +141,16 @@ def update_episode(
     with get_connection() as conn, conn.cursor() as cur:
         cur.execute(f"UPDATE episodes SET {', '.join(sets)} WHERE id = %s", vals)
         conn.commit()
+
+
+def get_episode_audio(episode_id: int) -> bytes | None:
+    """Devolve os bytes do áudio (WAV) do episódio, ou None."""
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT audio FROM episodes WHERE id = %s", (episode_id,))
+        row = cur.fetchone()
+        if not row or row["audio"] is None:
+            return None
+        return bytes(row["audio"])
 
 
 def create_flashcard_set(article_id: int) -> int:
